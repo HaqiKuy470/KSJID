@@ -238,6 +238,27 @@ function CameraRig({ exploded, selected, groupsRef }: { exploded: boolean; selec
   return null;
 }
 
+/** Lets the DOM zoom buttons move the camera toward or away from the orbit target. */
+function ZoomBridge({ zoomRef }: { zoomRef: RefObject<((factor: number) => void) | null> }) {
+  const camera = useThree((s) => s.camera);
+  const controls = useThree((s) => s.controls) as OrbitControlsImpl | null;
+  useEffect(() => {
+    zoomRef.current = (factor: number) => {
+      if (!controls) return;
+      controls.dispatchEvent({ type: "start", target: controls }); // hands the camera to the visitor, as a wheel turn does
+      const offset = camera.position.clone().sub(controls.target);
+      const len = THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance);
+      camera.position.copy(controls.target).add(offset.setLength(len));
+      controls.update();
+      controls.dispatchEvent({ type: "end", target: controls });
+    };
+    return () => {
+      zoomRef.current = null;
+    };
+  }, [camera, controls, zoomRef]);
+  return null;
+}
+
 function Loader() {
   const { active, progress } = useProgress();
   if (!active) return null;
@@ -251,6 +272,7 @@ function Loader() {
 export default function Scene(props: SceneProps) {
   const groupsRef = useRef<Groups | null>(null);
   const labels = useRef<(HTMLElement | null)[]>([]);
+  const zoomRef = useRef<((factor: number) => void) | null>(null);
   const { exploded, selected, hovered, onHover, onSelect } = props;
 
   return (
@@ -275,18 +297,29 @@ export default function Scene(props: SceneProps) {
           <CameraRig exploded={exploded} selected={selected} groupsRef={groupsRef} />
           <LabelProjector groupsRef={groupsRef} labels={labels} />
         </Suspense>
+        <ZoomBridge zoomRef={zoomRef} />
         <ContactShadows position={[0, 0, 0]} opacity={0.42} scale={5} blur={2.6} far={2.2} resolution={1024} />
         <OrbitControls
           makeDefault
           enableDamping
           enablePan={false}
-          enableZoom={false}
-          minDistance={0.6}
-          maxDistance={7}
+          enableZoom
+          zoomSpeed={0.8}
+          minDistance={0.8}
+          maxDistance={8}
           minPolarAngle={0.25}
           maxPolarAngle={Math.PI / 2 - 0.04}
         />
       </Canvas>
+
+      <div className="xp__zoom" role="group" aria-label="Zoom model">
+        <button type="button" className="xp__zoom-btn" aria-label="Perbesar model" onClick={() => zoomRef.current?.(0.8)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" /></svg>
+        </button>
+        <button type="button" className="xp__zoom-btn" aria-label="Perkecil model" onClick={() => zoomRef.current?.(1.25)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+        </button>
+      </div>
 
       <div className="labels" aria-hidden={!exploded}>
         {MODULES.map((m, i) => (

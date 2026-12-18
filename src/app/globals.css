@@ -181,3 +181,14 @@ main > .section:first-child .section-head > h1 { font-size: var(--t-h2); line-he
   #catatan .panel { --p-h: 320px; }
   .siklus__tall { height: auto; }
 }
+
+/* zoom buttons on the 3D view: a wheel, a pinch or these two */
+.xp__zoom {
+  position: absolute; top: var(--s-5); right: var(--s-5); z-index: 3; display: grid; overflow: hidden;
+  border-radius: var(--r-md); border: 1px solid var(--line-strong); background: rgb(31 48 56 / .88);
+}
+.xp__zoom-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #f7f9fa; cursor: pointer; transition: background-color .15s; }
+.xp__zoom-btn + .xp__zoom-btn { border-top: 1px solid rgb(255 255 255 / .14); }
+.xp__zoom-btn:hover { background: rgb(255 255 255 / .1); }
+.xp__zoom-btn:active { background: rgb(255 255 255 / .18); }
+.xp__zoom-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
