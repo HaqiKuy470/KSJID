@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design checks: chrome profile and screenshots (local only)
+/.taste-skill/

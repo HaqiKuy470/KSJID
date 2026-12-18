@@ -1,26 +1,183 @@
-@import "tailwindcss";
+/* Page CSS for KSJID: only what sits inside a visual and the kit lacks (system.css, layout.css and the kit do the rest). */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- hero: the exterior render as the layer ---------- */
+.hero.hero--ksjid[data-calm="left"] .hero__facts { right: 50%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hero.hero--ksjid .hero__facts > div { grid-column: auto; }
+/* a short window (a zoomed browser, a small laptop): the facts leave and the h1 steps down, so nothing lies on the buttons */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .hero.hero--ksjid .hero__facts { display: none; }
+  .hero.hero--ksjid h1 { font-size: clamp(48px, 11vh, 88px); }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* a sub page opens on its own section: its h1 takes the section heading size, not the hero's */
+main > .section:first-child .section-head > h1 { font-size: var(--t-h2); line-height: 1.1; }
+
+/* ---------- statement: the dielectric scale ---------- */
+.statement__head { max-width: none; }
+.statement__head > p { max-width: 56ch; }
+/* the statement's liquid type: two lines, never more, so the scale and the footer keep their room */
+#uji-cepat .mo-lt__type { font-size: clamp(44px, 5.6vw, 100px); max-width: 15ch; }
+@media (max-width: 639px) { #uji-cepat .mo-lt__type { font-size: clamp(40px, 11vw, 56px); } }
+.dk-scale { margin: var(--s-8) 0 0; }
+.dk-scale__track {
+  position: relative; height: 56px; border-radius: var(--r-sm);
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 41));
+  border-bottom: 1px solid var(--line-strong);
+}
+/* the axis runs 0 to 82: oil 2 to 4, water at 80 */
+.dk-scale__band { position: absolute; top: 0; bottom: 0; }
+.dk-scale__band--oil { left: calc(100% * 2 / 82); width: calc(100% * 2 / 82); background: #c98a12; border-radius: 3px; }
+.dk-scale__mark--water { position: absolute; top: 0; bottom: 0; left: calc(100% * 80 / 82); width: 6px; margin-left: -3px; background: var(--action); border-radius: 3px; }
+.dk-scale__labels { position: relative; height: 96px; margin-top: var(--s-4); }
+.dk-scale__labels > div { position: absolute; top: 0; display: grid; gap: var(--s-1); }
+.dk-scale__oil { left: calc(100% * 2 / 82); }
+.dk-scale__water { right: 0; text-align: right; }
+.dk-scale__fig { font: var(--display-weight) var(--t-stat) / 1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.dk-scale__axis { margin: var(--s-4) 0 0; color: var(--muted); }
+
+/* ---------- explorer on the dark band ---------- */
+.xp { --xp-h: min(560px, calc(100svh - 340px)); align-items: stretch; }
+.xp__view {
+  position: relative; height: var(--xp-h); border-radius: var(--r-lg); overflow: hidden;
+  background: var(--p-inv-surface); border: 1px solid var(--line);
+}
+.xp__view canvas { touch-action: pan-y; }
+.xp__tools { position: absolute; left: var(--s-5); bottom: var(--s-5); z-index: 3; }
+.xp__panel { height: var(--xp-h); overflow-y: auto; overscroll-behavior: contain; }
+.xp__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.xp__row {
+  width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline;
+  text-align: left; padding: var(--s-3) 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink);
+  font: inherit; cursor: pointer; min-height: 56px;
+}
+.xp__row .xp__num { grid-row: span 2; align-self: center; }
+.xp__name { font-weight: 500; font-size: var(--t-body); }
+.xp__short { color: var(--muted); font-size: var(--t-small); line-height: 1.45; }
+.xp__row:hover .xp__name, .xp__row.is-hot .xp__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.xp__num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; flex: none;
+  border: 1px solid var(--line-strong); font: 500 13px/1 var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.xp__row.is-hot .xp__num { background: #2fb3c0; border-color: #2fb3c0; color: #10232a; }
+.xp__detail { display: grid; gap: var(--s-4); align-content: start; }
+.xp__back { justify-self: start; min-height: 44px; }
+.xp__detail h3 { display: flex; align-items: center; gap: var(--s-3); margin: 0; font-size: var(--t-card); }
+.xp__detail h3 .xp__num { background: #2fb3c0; border-color: #2fb3c0; color: #10232a; }
+.xp__role { margin: 0; }
+.xp__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0; }
+.xp__facts dt { font-size: var(--t-label); color: var(--muted); }
+.xp__facts dd { margin: 2px 0 0; font-weight: 500; }
+.xp__steps { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-2); }
+.xp__steps li::marker { font-family: var(--font-mono); color: var(--muted); }
+.xp__parts { margin: 0; color: var(--muted); font-size: var(--t-small); }
+.xp__pager { display: flex; justify-content: space-between; gap: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.xp__pager .link { min-height: 44px; }
+
+/* the module labels over the 3D view */
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.label3d {
+  position: absolute; left: 0; top: 0; pointer-events: none;
+  display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap;
+  padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .18);
+  background: rgb(31 48 56 / .88); color: #f7f9fa; font: 500 13px/1.2 var(--font-text);
+  opacity: 0; transition: opacity .35s ease, background-color .2s, color .2s;
+}
+.label3d.is-shown { opacity: 1; pointer-events: auto; transition-delay: .35s, 0s, 0s; }
+.label3d.is-active { background: #2fb3c0; border-color: #2fb3c0; color: #10232a; }
+.label3d.is-dim { opacity: .35; }
+.label3d-no {
+  width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center;
+  background: rgb(255 255 255 / .14); font: 500 12px/1 var(--font-mono);
+}
+.label3d.is-active .label3d-no { background: rgb(16 35 42 / .2); }
+.loader { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--t-small); }
+@media (max-width: 1023px) {
+  .xp { --xp-h: auto; }
+  .xp__view { height: min(440px, 56svh); }
+  .xp__panel { height: auto; overflow: visible; }
+}
+@media (max-width: 639px) {
+  .label3d { padding: 4px; }
+  .label3d-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .label3d.is-active { padding-right: 12px; }
+  .label3d.is-active .label3d-name { position: static; width: auto; height: auto; clip-path: none; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- sensor cards ---------- */
+#sensor .panel { --p-h: 420px; }
+@media (max-width: 1023px) { #sensor .panel { --p-h: 340px; } }
+@media (max-width: 639px) { #sensor .panel { --p-h: 260px; } }
+
+/* ---------- siklus: the kiosk screen (tall) beside the steps and the tanks (small) ---------- */
+.siklus { align-items: stretch; }
+.siklus__text { grid-row: 1; display: flex; flex-direction: column; }
+.siklus__tall { grid-row: 1; }
+.siklus__text h2 { margin: 0; }
+.siklus__steps { margin: var(--s-6) 0 0; padding: 0; list-style: none; counter-reset: st; display: grid; }
+.siklus__steps li {
+  counter-increment: st; display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.siklus__steps li::before { content: counter(st, decimal-leading-zero); font: 500 13px/1.9 var(--font-mono); color: var(--action); }
+.siklus__small { margin: auto 0 0; width: 100%; aspect-ratio: 2 / 1; }
+.siklus__small .frame__img { object-position: 50% 62%; }
+.siklus__steps { margin-bottom: var(--s-6); }
+.siklus__tall {
+  position: relative; height: min(708px, calc(100svh - 192px)); border-radius: var(--r-lg);
+  background: #2c3036; padding: clamp(20px, 3vw, 40px); display: grid; grid-template-rows: 1fr auto; gap: var(--s-4);
+}
+.kscreen {
+  border-radius: var(--r-md); background: #f2f6f7; color: #1f3038; padding: clamp(20px, 2.4vw, 36px);
+  display: grid; align-content: start; gap: var(--s-4); box-shadow: inset 0 0 0 6px #14181c;
+  font-family: var(--font-text);
+}
+.kscreen__bar { display: flex; justify-content: space-between; font: 500 13px/1 var(--font-mono); color: #5d6b72; }
+.kscreen__label { margin: 0; font-size: var(--t-small); color: #5d6b72; }
+.kscreen__grade { display: flex; align-items: center; gap: var(--s-5); font: var(--display-weight) clamp(28px, 2.6vw, 40px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+.kscreen__grade small { display: block; margin-top: 6px; font: 400 var(--t-small)/1.3 var(--font-text); letter-spacing: 0; color: #5d6b72; }
+.kscreen__badge { display: grid; place-items: center; width: clamp(64px, 6vw, 88px); aspect-ratio: 1; border-radius: 50%; background: #1d8f4e; color: #fff; }
+.kscreen__rows { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-6); margin: 0; padding-top: var(--s-4); border-top: 1px solid #d5dde0; }
+.kscreen__rows dt { font-size: 13px; color: #5d6b72; }
+.kscreen__rows dd { margin: 2px 0 0; font: 500 var(--t-card)/1.2 var(--font-text); font-variant-numeric: tabular-nums; }
+.kscreen__tx { margin: 0; font: 400 13px/1.4 var(--font-mono); color: #5d6b72; }
+.kscreen__btn { justify-self: start; padding: 10px 20px; border-radius: 999px; background: #0d7480; color: #fff; font-weight: 500; font-size: 15px; }
+.kscreen__leds { display: flex; gap: 14px; justify-content: flex-end; }
+.kscreen__leds i { width: 14px; height: 14px; border-radius: 50%; background: #3b4148; }
+.kscreen__leds i.on { background: #2bc46a; box-shadow: 0 0 12px #2bc46a; }
+@media (max-width: 1023px) {
+  .siklus__text, .siklus__tall { grid-row: auto; grid-column: 1 / -1; }
+  .siklus__tall { height: auto; margin-top: var(--s-6); }
+  .siklus__small { margin-top: var(--s-6); }
+}
+
+/* ---------- catatan: the signed record ---------- */
+#catatan .panel { --p-h: 400px; }
+.ledger {
+  margin: 0; height: 100%; padding: var(--s-6); overflow: auto; background: var(--p-ink); color: #e6eef0;
+  font: 400 14px/1.75 var(--font-mono); border-radius: inherit; white-space: pre;
+}
+@media (max-width: 1023px) { #catatan .panel { --p-h: 340px; } }
+@media (max-width: 639px) { #catatan .panel { --p-h: 300px; } .ledger { font-size: 13px; padding: var(--s-4); } }
+
+/* ---------- spesifikasi ---------- */
+.spec__render { aspect-ratio: 3 / 2; }
+.spec__render .frame__img { object-fit: cover; }
+
+/* text-link buttons inside the explorer take the link look, not the browser's button box */
+.xp button.link { background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; }
+
+/* a wide but short window (a zoomed browser, a laptop at 1536x730): a section keeps at least its screens
+   and grows past them, as the kit already does from 640 to 1279, so it never lies over the next one */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    display: flex; flex-direction: column;
   }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* and the tall picture panels step down on such a window, so most sections still fit one screen */
+@media (min-width: 1024px) and (max-height: 860px) {
+  #sensor .panel { --p-h: 320px; }
+  #catatan .panel { --p-h: 320px; }
+  .siklus__tall { height: auto; }
 }
